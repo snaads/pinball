@@ -81,7 +81,9 @@ export interface BoardArt {
   comet?: RGB;
   // steps: light falls off in this many bands (0 = smooth). stepDither: 0 = hard bands,
   // 1 = fully dithered between them. levels: colour levels per channel (31 = GBA).
-  look: { steps: number; stepDither: number; levels: number; dither: number; bloom: number; threshold: number };
+  // bloomSteps: the glow cut into flat rings, like hand-drawn pixel glow (0 = smooth).
+  // sharp: extra contrast at pixel edges of the lit image, so details stay crisp (0 = none).
+  look: { steps: number; stepDither: number; levels: number; dither: number; bloom: number; threshold: number; bloomSteps: number; sharp: number };
 }
 
 export const STD_LAMPS: Record<string, RGB> = {
@@ -149,5 +151,5 @@ export const labArt: BoardArt = {
     { id: 'giBL', x: 30, y: 360, z: 30, color: [1, 0.95, 0.85], intensity: 0.8, radius: 90, shadow: true, group: 'gi' },
     { id: 'giBR', x: 190, y: 360, z: 30, color: [1, 0.95, 0.85], intensity: 0.8, radius: 90, shadow: true, group: 'gi' },
   ],
-  look: { steps: 0, stepDither: 0, levels: 31, dither: 0.5, bloom: 0.6, threshold: 0.85 },
+  look: { steps: 0, stepDither: 0, levels: 31, dither: 0.5, bloom: 0.6, threshold: 0.85, bloomSteps: 0, sharp: 0 },
 };

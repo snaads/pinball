@@ -35,7 +35,7 @@ npm run build   # production build into dist/
 |---|---|---|---|
 | Left flipper | Left Shift, Z, ← | hold left half | LB / LT |
 | Right flipper | Right Shift, /, → | hold right half | RB / RT |
-| Plunger | hold Space or ↓, release | drag down in the plunger lane, let go | A, or right stick down (analog) |
+| Plunger | hold Space or ↓, release | drag down in the plunger lane, let go (only while a ball waits there; otherwise the whole right half is the right flipper) | A, or right stick down (analog) |
 | Nudge | X, `.`, ↑ | flick at the top of the table | D-pad |
 | Tuning panel | Tab | tap the score bar | |
 | Practice feeds | 1–9, plus this board's shots on letters: O orbit, F fuel ramp, E launch tube, B launch button, H black hole, D shield dish | panel buttons | |

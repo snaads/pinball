@@ -248,6 +248,10 @@ export class Renderer {
     };
   }
 
+  playRow(cssY: number): number {
+    return (cssY * (window.devicePixelRatio || 1) - this.offsetY) / this.scale - HUD_H;
+  }
+
   cssPerTablePx(): number {
     return this.scale / (window.devicePixelRatio || 1);
   }

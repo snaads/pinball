@@ -367,5 +367,5 @@ export const spaceArt: BoardArt = {
   ],
   comet: [1.0, 0.9, 0.62],
   well: { color: [1.0, 0.55, 0.3], intensity: 1.3 },
-  look: { steps: 5, stepDither: 0, levels: 31, dither: 0.12, bloom: 0.7, threshold: 0.8 },
+  look: { steps: 5, stepDither: 0, levels: 31, dither: 0, bloom: 0.7, threshold: 0.8, bloomSteps: 5, sharp: 0.5 },
 };

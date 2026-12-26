@@ -952,6 +952,9 @@ uniform vec2 uRes;
 uniform float uBloomK;
 uniform float uLevels;
 uniform float uDither;
+uniform float uBright;     // overall brightness (exposure): black stays black, lit parts rise
+uniform float uBloomSteps; // glow cut into flat rings, like hand-drawn pixel glow (0 = smooth)
+uniform float uSharp;      // pixel-edge contrast on the lit image (0 = none)
 out vec4 outCol;
 vec3 knee(vec3 c) {
   vec3 over = max(c - 0.8, 0.0);
@@ -960,7 +963,20 @@ vec3 knee(vec3 c) {
 void main() {
   ivec2 p = ivec2(gl_FragCoord.xy);
   vec3 c = texelFetch(uLit, p, 0).rgb;
-  c += texture(uBloom, gl_FragCoord.xy / uRes).rgb * uBloomK;
+  if (uSharp > 0.0) {
+    ivec2 hi = ivec2(uRes) - 1;
+    vec3 n = texelFetch(uLit, clamp(p + ivec2(1, 0), ivec2(0), hi), 0).rgb
+           + texelFetch(uLit, clamp(p - ivec2(1, 0), ivec2(0), hi), 0).rgb
+           + texelFetch(uLit, clamp(p + ivec2(0, 1), ivec2(0), hi), 0).rgb
+           + texelFetch(uLit, clamp(p - ivec2(0, 1), ivec2(0), hi), 0).rgb;
+    c = max(c + uSharp * (c - n * 0.25), 0.0);
+  }
+  vec3 b = texture(uBloom, gl_FragCoord.xy / uRes).rgb * uBloomK;
+  if (uBloomSteps > 0.5) {
+    float l = max(b.r, max(b.g, b.b));
+    b *= floor(l * uBloomSteps + 0.35) / uBloomSteps / max(l, 1e-4);
+  }
+  c = (c + b) * uBright;
   c = knee(c);
   float d = bayer4(gl_FragCoord.xy);
   c = floor(c * uLevels + 0.5 + (d - 0.5) * uDither) / uLevels;

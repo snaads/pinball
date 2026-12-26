@@ -544,6 +544,9 @@ export class GLRenderer {
     gl.uniform1f(F.u('uBloomK'), this.art.look.bloom);
     gl.uniform1f(F.u('uLevels'), this.art.look.levels);
     gl.uniform1f(F.u('uDither'), this.art.look.dither);
+    gl.uniform1f(F.u('uBright'), game.world.params.brightness);
+    gl.uniform1f(F.u('uBloomSteps'), this.art.look.bloomSteps);
+    gl.uniform1f(F.u('uSharp'), this.art.look.sharp);
     this.pass(this.final);
     this.frameMs = performance.now() - t0;
   }
@@ -834,6 +837,10 @@ export class GLRenderer {
       x: zoomed ? this.W / 2 + (lx - this.W / 2) / this.zoom : lx,
       y: this.unzoomY(ly) - HUD_ROWS + Math.round(this.camY),
     };
+  }
+
+  playRow(cssY: number): number {
+    return (cssY * (window.devicePixelRatio || 1) - this.offsetY) / this.scale - HUD_ROWS;
   }
 
   // Screen-buffer row to frame row, undoing the camera zoom on the play area.

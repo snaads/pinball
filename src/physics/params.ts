@@ -9,6 +9,7 @@ export interface Params {
   lightFill: number;
   lightLamps: number;
   lightReach: number;
+  brightness: number;
   gravity: number;
   flipAccel: number;
   bounce: number;
@@ -66,17 +67,18 @@ export const LIGHT_GROUP = 'Light';
 
 // Lighting looks to try: how much light comes from above and from everywhere, against how
 // much comes from the board's own lamps, bumpers and glows (and how far those reach).
-export const LIGHT_PRESETS: { name: string; v: Pick<Params, 'lightOverhead' | 'lightFill' | 'lightLamps' | 'lightReach'> }[] = [
-  { name: 'Board lights only', v: { lightOverhead: 0, lightFill: 0.06, lightLamps: 2.6, lightReach: 1.7 } },
-  { name: 'Moody', v: { lightOverhead: 0.35, lightFill: 0.35, lightLamps: 1.7, lightReach: 1.3 } },
-  { name: 'Classic', v: { lightOverhead: 1, lightFill: 1, lightLamps: 1, lightReach: 1 } },
+export const LIGHT_PRESETS: { name: string; v: Pick<Params, 'lightOverhead' | 'lightFill' | 'lightLamps' | 'lightReach' | 'brightness'> }[] = [
+  { name: 'Board lights only', v: { lightOverhead: 0, lightFill: 0.09, lightLamps: 2.6, lightReach: 1.7, brightness: 1.5 } },
+  { name: 'Moody', v: { lightOverhead: 0.35, lightFill: 0.35, lightLamps: 1.7, lightReach: 1.3, brightness: 1.25 } },
+  { name: 'Classic', v: { lightOverhead: 1, lightFill: 1, lightLamps: 1, lightReach: 1, brightness: 1 } },
 ];
 
 export const PARAM_DEFS: ParamDef[] = [
   { key: 'lightOverhead', group: LIGHT_GROUP, label: 'Overhead light', min: 0, max: 1.5, step: 0.05, def: 0, hint: 'The big light from above (and its reflection in the ball).' },
-  { key: 'lightFill', group: LIGHT_GROUP, label: 'Fill light', min: 0, max: 1.5, step: 0.05, def: 0.06, hint: 'Soft light from everywhere. Lower = darker shadows.' },
+  { key: 'lightFill', group: LIGHT_GROUP, label: 'Fill light', min: 0, max: 1.5, step: 0.01, def: 0.09, hint: 'Soft light from everywhere. Lower = darker shadows.' },
   { key: 'lightLamps', group: LIGHT_GROUP, label: 'Board lights', min: 0.3, max: 3, step: 0.05, def: 2.6, hint: 'How bright the lamps, bumpers and glows on the board shine.' },
   { key: 'lightReach', group: LIGHT_GROUP, label: 'Light reach', min: 0.5, max: 2.2, step: 0.05, def: 1.7, hint: 'How far the board\'s own lights spread.' },
+  { key: 'brightness', group: LIGHT_GROUP, label: 'Brightness', min: 0.6, max: 2.5, step: 0.05, def: 1.5, hint: 'The whole picture brighter or darker. Black stays black; the lit parts rise.' },
   { key: 'timeScale', group: MAIN_GROUP, label: 'Game speed', min: 0.3, max: 1.5, step: 0.05, def: 0.8, hint: 'Slows or speeds up everything at once; the physics stay the same.' },
   { key: 'gravity', group: MAIN_GROUP, label: 'Gravity', min: 200, max: 1500, step: 10, def: 520, hint: 'How steep the table is: higher brings the ball back down faster.' },
   { key: 'flipAccel', group: MAIN_GROUP, label: 'Flipper power', min: 300, max: 3000, step: 10, def: 900, hint: 'How hard and fast the flippers swing.' },

@@ -9,6 +9,9 @@ import type { TableDef } from '../physics/types.ts';
 // Whatever draws the table: maps screen positions to table pixels.
 export interface Viewport {
   toTable(cssX: number, cssY: number): { x: number; y: number };
+  // Row on screen, counted from the top of the play area (negative = the score bar).
+  // Touch zones use this, so they stay put when the camera flies up to a stage.
+  playRow(cssY: number): number;
   cssPerTablePx(): number;
 }
 
@@ -78,6 +81,9 @@ interface PointerTrack {
 export class Input {
   readonly queue: InputEvent[] = [];
   onFirstInput: (() => void) | null = null;
+  // Whether a ball waits in the plunger lane. Only then does a touch on the lane pull the
+  // plunger; the rest of the time the whole right half is the right flipper.
+  plungerReady: () => boolean = () => true;
   private held = new Map<Action, Set<string>>();
   private pointers = new Map<number, PointerTrack>();
   private padState = new Map<string, boolean>();
@@ -101,6 +107,13 @@ export class Input {
     stage.addEventListener('pointerup', (e) => this.pointerUp(e));
     stage.addEventListener('pointercancel', (e) => this.pointerUp(e));
     stage.addEventListener('contextmenu', (e) => e.preventDefault());
+    // Phones: switch off the browser's own touch gestures on the table (text selection
+    // and its magnifier, double-tap zoom, the long-press menu). Left on, a held flipper
+    // turns into a "selection" after a moment and the browser cancels the touch.
+    const block = (e: TouchEvent) => {
+      if (!(e.target as Element | null)?.closest('button')) e.preventDefault();
+    };
+    for (const type of ['touchstart', 'touchmove', 'touchend'] as const) stage.addEventListener(type, block, { passive: false });
   }
 
   private first(): void {
@@ -169,14 +182,15 @@ export class Input {
     }
     const rect = this.canvas.getBoundingClientRect();
     const p = this.renderer.toTable(e.clientX - rect.left, e.clientY - rect.top);
+    const row = this.renderer.playRow(e.clientY - rect.top);
     const pl = this.table.plunger;
-    if (p.y < 0) {
+    if (row < 0) {
       // The score bar: opens the tuning panel (the way in on phones).
       this.queue.push({ t: e.timeStamp, action: 'panel', down: true });
-    } else if (p.x > pl.x0 - 6 && p.y > 140) {
+    } else if (p.x > pl.x0 - 6 && p.y > 140 && this.plungerReady()) {
       this.pointers.set(e.pointerId, { kind: 'plunger', startX: e.clientX, startY: e.clientY, startT: e.timeStamp });
       this.queue.push({ t: e.timeStamp, action: 'plunger', down: true, value: 0 });
-    } else if (p.y < 105) {
+    } else if (row < 105) {
       this.pointers.set(e.pointerId, { kind: 'nudge', startX: e.clientX, startY: e.clientY, startT: e.timeStamp });
     } else {
       const action: Action = e.clientX < rect.left + rect.width / 2 ? 'left' : 'right';

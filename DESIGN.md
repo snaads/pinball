@@ -65,8 +65,9 @@ them use the same light engine.
   reaches pixels by distance and angle, with shadows traced through the height map. The ball
   casts a shadow from every light, as on a real machine.
 - **The ball** reflects the lights as glints, and reflects the lit board around it as it rolls.
-- **It stays pixel art:** light falls off in steps with an ordered dither between them, colours
-  are cut to 15-bit (the GBA's colour depth), and glow spreads in whole pixels.
+- **It stays pixel art:** light falls off in steps, colours are cut to 15-bit (the GBA's colour
+  depth), and glow spreads in whole pixels as flat rings, like hand-drawn glow. Pixel edges get
+  a little extra contrast so details stay crisp at phone size. No dither grain.
 - **Lights can go out:** the general light dims and only the lights chosen to stay on keep
   burning.
 
@@ -162,7 +163,9 @@ launch to the moon, stay out of the black hole. Rules live in
 - **Light:** Board lights only is the default: no overhead light, everything lit by the
   board itself: lamps, planets, flipper underglow (green left, purple right), the ball's
   own light (flashing on hits), the fuel ramp's glowing rails and green bars, softly
-  glowing walls (magenta to cyan, dark at the top), and the biggest stars. Moody and Classic in the panel, L cycles.
+  glowing walls (magenta to cyan, dark at the top), and the biggest stars. A Brightness setting
+  (1.5 by default) lifts the whole picture: black stays black, the lit parts rise. Moody and
+  Classic in the panel, L cycles.
 - **The orbit:** shoot the far-left lane; the ball goes up, round the top arch and down the
   right. Every orbit gives fuel. A soft guide below the entrance catches shots that come in
   a little low; magenta chevrons light the way in (1, 2, 3). A sunrise follows the ball

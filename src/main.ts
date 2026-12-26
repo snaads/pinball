@@ -49,6 +49,7 @@ renderer.buildStatic(world);
 const sfx = new Sfx();
 const flags: ViewFlags = { slow: false, trail: false, debug: false, muted: false };
 const input = new Input(stage, display, renderer, table);
+input.plungerReady = () => game.world.balls.some((b) => b.x > table.plunger.x0 - 3 && b.y > 300);
 input.onFirstInput = () => {
   sfx.unlock();
   hint.classList.add('gone');

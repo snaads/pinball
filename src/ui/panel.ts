@@ -28,6 +28,14 @@ export function loadParams(): Params {
       delete saved.lightLamps;
       delete saved.lightReach;
     }
+    // Board lights got brighter (more fill, a brightness setting): tunings still on the
+    // old Board-lights values move to the new ones.
+    if (saved.lightOverhead === 0 && saved.lightFill === 0.06 && saved.lightLamps === 2.6 && saved.lightReach === 1.7 && saved.brightness === undefined) {
+      delete saved.lightOverhead;
+      delete saved.lightFill;
+      delete saved.lightLamps;
+      delete saved.lightReach;
+    }
     for (const d of PARAM_DEFS) {
       const v = saved[d.key];
       if (typeof v === 'number' && Number.isFinite(v)) p[d.key] = Math.min(d.max, Math.max(d.min, v));
